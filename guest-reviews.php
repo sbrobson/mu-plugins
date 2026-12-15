@@ -7,7 +7,8 @@
 
 defined('ABSPATH') || exit;
 
-const CC_GR_PARAM = 'ccr';
+// Review link parameter; a site can set its own in wp-config.php.
+defined('CC_GR_PARAM') || define('CC_GR_PARAM', 'ccr');
 
 /**
  * Bob Go's custom "Shipped" and "Partially Shipped" statuses are paid orders; without this,
