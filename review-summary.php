@@ -50,13 +50,13 @@ add_shortcode('review_summary', function () {
 			<?php echo wc_get_rating_html($avg, $total); // phpcs:ignore -- core-escaped 
 			?>
 			<span class="rs__text">
-				<?php printf(esc_html__('%1$s out of 5 stars from %2$d reviews', 'your-td'), esc_html(number_format($avg, 1)), (int) $total); ?>
+				<?php printf(esc_html__('%1$s out of 5 stars from %2$d reviews', 'mu-plugins'), esc_html(number_format($avg, 1)), (int) $total); ?>
 			</span>
 		</div>
 		<p class="rs__recommend">
-			<?php printf(esc_html__('%1$d out of %2$d people would recommend this product', 'your-td'), $recommend, (int) $total); ?>
+			<?php printf(esc_html__('%1$d out of %2$d people would recommend this product', 'mu-plugins'), $recommend, (int) $total); ?>
 		</p>
-		<a class="button rs__btn" href="<?php echo esc_attr($anchor); ?>"><?php esc_html_e('Write a review', 'your-td'); ?></a>
+		<a class="button rs__btn" href="<?php echo esc_attr($anchor); ?>"><?php esc_html_e('Write a review', 'mu-plugins'); ?></a>
 	</div>
 <?php
 	return ob_get_clean();
@@ -141,7 +141,7 @@ add_shortcode('review_list', function () {
 /* ── Review titles ── */
 
 add_filter('woocommerce_product_review_comment_form_args', function ($args) {
-	$args['comment_field'] = '<p class="comment-form-review-title"><label for="review_title">' . esc_html__('Review title', 'your-td') . '</label>'
+	$args['comment_field'] = '<p class="comment-form-review-title"><label for="review_title">' . esc_html__('Review title', 'mu-plugins') . '</label>'
 		. '<input id="review_title" name="review_title" type="text" maxlength="100"></p>'
 		. $args['comment_field'];
 
@@ -173,7 +173,7 @@ add_action('add_meta_boxes_comment', function ($comment) {
 		return;
 	}
 
-	add_meta_box('rs-review-title', __('Review title', 'your-td'), function ($comment) {
+	add_meta_box('rs-review-title', __('Review title', 'mu-plugins'), function ($comment) {
 		wp_nonce_field('rs_review_title', 'rs_review_title_nonce');
 		printf(
 			'<input type="text" name="review_title" value="%s" maxlength="100" class="widefat">',

@@ -129,7 +129,7 @@ add_filter('preprocess_comment', function ($data) {
 	$token   = sanitize_text_field(wp_unslash($_POST[CC_GR_PARAM])); // phpcs:ignore WordPress.Security.NonceVerification
 	$contact = cc_gr_buyer((int) $data['comment_post_ID'], $token);
 	if (! $contact) {
-		wp_die(esc_html__('This review link is not valid for this product.', 'your-td'), '', ['response' => 403, 'back_link' => true]);
+		wp_die(esc_html__('This review link is not valid for this product.', 'mu-plugins'), '', ['response' => 403, 'back_link' => true]);
 	}
 
 	// WooCommerce sets the "verified owner" flag from this email after the comment is saved.
