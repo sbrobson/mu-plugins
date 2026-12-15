@@ -86,11 +86,14 @@ add_action('template_redirect', function () {
 	}
 }, PHP_INT_MAX);
 
-/** Collection-only products (e.g. Wonky Bottles) can't be ordered from an ad. */
+/**
+ * Collection-only products (e.g. Wonky Bottles) can't be ordered from an ad. The shipping class
+ * slug comes from the child theme's CC_COLLECTION_ONLY_CLASS, so the two can't drift apart.
+ */
 add_filter('wc_facebook_should_sync_product', function ($sync, $product) {
 	if ($product instanceof WC_Product_Variation) {
 		$product = wc_get_product($product->get_parent_id()) ?: $product;
 	}
 
-	return $sync && ! ($product instanceof WC_Product && 'collection-only' === $product->get_shipping_class());
+	return $sync && ! ($product instanceof WC_Product && (defined('CC_COLLECTION_ONLY_CLASS') ? CC_COLLECTION_ONLY_CLASS : 'collection-only') === $product->get_shipping_class());
 }, 10, 2);
